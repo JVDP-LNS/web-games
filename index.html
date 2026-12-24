@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -46,7 +49,33 @@
 <body>
   <main>
     <h1>Web games</h1>
-    {{games}}
+    {%- assign files = site.static_files | where: "name", "index.html" | sort: "path" %}
+    {%- capture games %}
+      {%- for file in files %}
+        {%- assign parts = file.path | split: "/" %}
+        {%- if parts.size == 4 and parts[1] == "games" %}
+          {%- assign folder = parts[2] %}
+          {%- assign info = site.data.games[folder] %}
+      <li>
+        <a href="games/{{ folder | url_encode | replace: "+", "%20" }}/">
+          <h2>{{ info.title | default: folder | escape }}</h2>
+          {%- if info.description %}
+          <p>{{ info.description | escape }}</p>
+          {%- endif %}
+          {%- if info.updated %}
+          <time datetime="{{ info.updated | date: "%Y-%m-%d" }}">Updated {{ info.updated | date: "%-d %b %Y" }}</time>
+          {%- endif %}
+        </a>
+      </li>
+        {%- endif %}
+      {%- endfor %}
+    {%- endcapture %}
+    {%- if games contains "<li>" %}
+    <ul>{{ games }}
+    </ul>
+    {%- else %}
+    <p class="empty">No games published yet.</p>
+    {%- endif %}
   </main>
 </body>
 </html>

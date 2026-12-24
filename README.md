@@ -5,21 +5,11 @@ Play them at https://jvdp-lns.github.io/web-games/
 
 ## Publish a game
 
-1. Put the built web export in `games/<name>/`, with its start page at `games/<name>/index.html`.
-2. Optionally add `games/<name>/game.json` to set how it is listed:
+1. Put the built web export in `games/<name>/`, with its start page at `games/<name>/index.html`. Use lowercase letters, digits and hyphens for the name.
+2. Optionally add a title, description and update date for it in `_data/games.yml`. Without them, the folder name is shown.
+3. Merge to `main`. GitHub Pages rebuilds the site, and the dashboard lists the game by itself.
 
-   ```json
-   { "title": "My Game", "description": "One line about it." }
-   ```
+For Godot exports:
 
-   Without it, the title comes from the page's `<title>`.
-3. Merge to `main`. The dashboard lists the game by itself, most recently updated first.
-
-Godot exports must have thread support turned off, because GitHub Pages can't send the headers that threads need.
-
-## Preview locally
-
-```sh
-python3 build.py
-python3 -m http.server -d _site
-```
+- Turn thread support off, because GitHub Pages can't send the headers that threads need.
+- Add `<meta name="robots" content="noindex">` to the export's Head Include option to keep the game out of search results. The dashboard already has it.

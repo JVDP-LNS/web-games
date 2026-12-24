@@ -1,0 +1,6 @@
+# Optional details for the dashboard, keyed by folder name in games/:
+#
+# my-game:
+#   title: My Game
+#   description: One line about it.
+#   updated: 2026-12-24
