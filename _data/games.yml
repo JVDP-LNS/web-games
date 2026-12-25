@@ -4,3 +4,8 @@
 #   title: My Game
 #   description: One line about it.
 #   updated: 2026-12-24
+
+polycore:
+  title: PolyCore
+  description: Steer a triangle through space. It fires by itself.
+  updated: 2026-12-25
